@@ -1,5 +1,11 @@
 ## CHANGELOG
 
+### v0.2.2 (2026-12-28)
+
+* Require CMake 3.16
+* Update GitHub Actions (checkout v4, CodeQL v3)
+* Fix child process returning into caller after fn returns (now _exit), handle EINTR in waitpid/nanosleep
+
 ### v0.2.1
 
 * Test memory leaks in CI

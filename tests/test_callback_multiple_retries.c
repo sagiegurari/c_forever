@@ -23,13 +23,14 @@ int callback(void *context, const unsigned char started, int stat_loc)
 }
 
 
-void fn()
+void fn(void *context)
 {
+  (void)context;
   exit(0);
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   clock_t      time    = clock();
   unsigned int counter = forever_with_callback(fn, NULL, callback);
@@ -39,7 +40,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

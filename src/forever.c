@@ -82,13 +82,15 @@ static unsigned int _forever(void (*fn)(void *), struct ForeverState state)
       if (is_parent)
       {
         int stat_loc = 0;
-        waitpid(pid, &stat_loc, 0);
+        while (waitpid(pid, &stat_loc, 0) < 0 && errno == EINTR)
+        {
+        }
         _forever_on_exit(&state, true, stat_loc);
       }
       else
       {
         (*fn)(state.context);
-        return(0);
+        _exit(0);
       }
     }
   }
@@ -135,6 +137,8 @@ static void _forever_msleep(unsigned int millies)
   ts.tv_sec  = millies_long / 1000;
   ts.tv_nsec = (millies_long % 1000) * 1000000;
 
-  nanosleep(&ts, &ts);
+  while (nanosleep(&ts, &ts) < 0 && errno == EINTR)
+  {
+  }
 }
 
