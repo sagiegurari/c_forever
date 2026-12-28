@@ -32,7 +32,7 @@ int callback(void *context, const unsigned char started, int stat_loc)
 }
 
 
-int main()
+int main(void)
 {
   void *context = NULL;
 
