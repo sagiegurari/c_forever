@@ -23,7 +23,7 @@ void assert_true(bool value)
 {
   if (!value)
   {
-    test_fail(void);
+    test_fail();
   }
 }
 
@@ -35,7 +35,7 @@ void assert_num_equal(size_t value1, size_t value2)
 #ifdef linux
     printf("Assert Failed, value: %zu not equals to value: %zu", value1, value2);
 #endif
-    test_fail(void);
+    test_fail();
   }
 }
 
