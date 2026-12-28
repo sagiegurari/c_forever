@@ -23,8 +23,9 @@ int callback(void *context, const unsigned char started, int stat_loc)
 }
 
 
-void fn()
+void fn(void *context)
 {
+  (void)context;
   exit(0);
 }
 
