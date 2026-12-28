@@ -10,7 +10,7 @@ void fn(void *context)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   unsigned int counter = forever_with_options(fn, NULL, 10, 1);
 

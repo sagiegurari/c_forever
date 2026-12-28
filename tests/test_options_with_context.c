@@ -15,7 +15,7 @@ void fn(void *context)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   struct Context *context = malloc(sizeof(struct Context));
 

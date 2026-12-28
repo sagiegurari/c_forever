@@ -30,7 +30,7 @@ void fn(void *context)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   clock_t      time    = clock();
   unsigned int counter = forever_with_callback(fn, NULL, callback);

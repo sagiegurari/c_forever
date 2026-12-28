@@ -13,7 +13,7 @@ void fn(void *context)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   clock_t      time    = clock();
   unsigned int counter = forever_with_options(fn, NULL, 2, 1000);
